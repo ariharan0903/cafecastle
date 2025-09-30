@@ -1,0 +1,173 @@
+
+
+.logo-font {
+  font-family: "Pacifico", cursive!important;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 40px!important;
+  color: #5C4033!important;
+}
+.logo-font-1 {
+  font-family: "Pacifico", cursive!important;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 40px!important;
+  color:white!important;
+}
+
+.nav-link{ color: #5C4033!important;
+font-family: "Roboto Mono", monospace!important;
+font-size: 20px!important;}
+a:hover{color: #E29B38!important;
+text-decoration: underline;}
+
+body, html {
+  height: 100%!important;
+  margin: 0;
+  background-color: #f5f5f5;
+  
+}
+.hero-font {
+  font-family: "Pacifico", cursive!important;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 75px!important;
+  color: #E29B38!important;}
+.hero-image {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("../img/cafe.jpg")!important;
+  height: 700px!important;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+}
+.fw-bold{
+     font-family: "RocknRoll One", sans-serif!important;
+     font-size: 75px!important;
+     font-weight: normal!important;
+}
+.paragraph-font{
+  font-family: "Poppins", sans-serif;
+font-size: 20px;}
+
+.footer-paragraph-font{
+  font-family: "Poppins", sans-serif;
+font-size: 18px;
+color: #898788;}
+
+.contact-font{font-family: "Poppins", sans-serif;
+font-size: 18px;
+color: white;}
+
+.btn{width: 219px!important;
+height: 62px!important;
+background-color: #E29B38;
+border-radius: 50px!important;
+ font-family: "Poppins", sans-serif;
+font-size: 18px;
+color: white;}
+.btn:hover{background-color: #BC7716!important;
+color: white;}
+
+
+
+.btn-2{width: 219px!important;
+height: 62px!important;
+background-color: transparent;
+stroke: rgb(255, 0, 0);
+stroke-width: 2px;
+color: white;
+border-radius: 50px!important;
+font-family: "Poppins", sans-serif;
+font-size: 18px;}
+
+.btn-2:hover{background-color: white;
+color: black;}
+
+.fw-normal{
+    font-family:"RocknRoll One", sans-serif!important;
+    font-size: 50px!important;
+    color: #5C4033!important;
+}
+.fw-feature{ font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+color: #5C4033;
+font-size: 18px;}
+
+.rounded-circle{background-color:#E29B38!important;}
+
+.p-features{font-family: "Poppins", sans-serif;
+font-size: 15px;
+color: #898788;}
+
+.latte-image{width:50%;
+height: 40%;
+border-radius:30%;}
+
+.bg-features{background-color: #5a3d32; /* Brown background */
+    
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 70px 100px;
+    }
+
+    .specialties-list{font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 18px;
+    color: white;}
+    .features{font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+font-size: 40px;
+color: white;}
+
+.features-paragraph{ font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+font-size: 16px;
+color: #B1B1B1;}
+
+
+
+footer {
+      background-color: #5a3d2b;
+      color: #fff;
+      padding: 40px 80px 20px;
+    }
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .li-style{list-style: none;}
+    .social-icons a {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      margin-right: 10px;
+      background-color: #e3a32b;
+      text-align: center;
+      line-height: 40px;
+      border-radius: 50%;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    .social-icons-1 {
+      display: inline-block;
+      width: 75px;
+      height: 75px;
+      margin-right: 10px;
+      background-color: #e3a32b;
+      text-align:center;
+      line-height: 40px;
+      border-radius: 50%;
+      font-size: 40px;
+      transition: 0.3s;
+    }
+
+    
+

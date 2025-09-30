@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cafe Castle — Demo</title>
+
+  <!-- Google fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700;800&family=Cookie&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --brown-900: #4a2f24;
+      --brown-700: #6b4639;
+      --brown-500: #8b5b45;
+      --accent: #e7a744; /* golden */
+      --muted: #f3f1ef;
+      --card-shadow: 0 8px 20px rgba(35,20,15,0.08);
+      --radius: 14px;
+      --max-width: 1100px;
+
+      /* Hero image (replace path if needed). I used the uploaded image path.
+         If you move the file to another machine, change this URL to your local filename. */
+      --hero-img: url('/mnt/data/2cd282d8-d888-449e-9acc-a34dd0699477.jpg');
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:var(--brown-900);
+      background: #fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }
+
+    .container{
+      width:90%;
+      max-width:var(--max-width);
+      margin:0 auto;
+    }
+
+    /* Header */
+    header{
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+      position:sticky;
+      top:0;
+      z-index:40;
+      backdrop-filter: blur(4px);
+      border-bottom: 1px solid rgba(0,0,0,0.03);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:18px 0;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:700;
+      color:var(--brown-900);
+    }
+    .brand .logo{
+      font-family: "Cookie", cursive;
+      font-size:28px;
+      color:var(--brown-900);
+    }
+    nav ul{
+      display:flex;
+      gap:18px;
+      list-style:none;
+      margin:0;
+      padding:0;
+      align-items:center;
+    }
+    nav a{
+      text-decoration:none;
+      color:var(--brown-700);
+      font-weight:600;
+      font-size:15px;
+      padding:8px 10px;
+      border-radius:8px;
+    }
+    nav a:hover{background:rgba(139,91,69,0.06)}
+
+    /* Hero */
+    .hero{
+      min-height:62vh;
+      display:flex;
+      align-items:center;
+      color:#fff;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image: var(--hero-img);
+      background-size:cover;
+      background-position:center;
+      filter: brightness(0.46) saturate(1.08);
+      z-index:0;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(180deg, rgba(26,15,10,0.25), rgba(26,15,10,0.65));
+      z-index:1;
+    }
+    .hero .container{position:relative; z-index:2;}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:30px;
+      align-items:center;
+    }
+    .hero .eyebrow{
+      color:var(--accent);
+      font-weight:700;
+      text-transform:uppercase;
+      font-size:13px;
+      margin-bottom:8px;
+    }
+    .hero h1{
+      font-size:48px;
+      margin:0 0 12px 0;
+      font-weight:800;
+      letter-spacing:-0.5px;
+    }
+    .hero h1 .script{
+      font-family:"Cookie",cursive;
+      color:var(--accent);
+      font-size:52px;
+      margin-left:8px;
+      vertical-align:middle;
+      display:inline-block;
+    }
+    .hero p.lead{
+      margin:0 0 18px 0;
+      max-width:55ch;
+      color:rgba(255,255,255,0.92);
+      font-size:16px;
+    }
+    .cta-row{display:flex;gap:12px;align-items:center}
+    .btn{
+      display:inline-block;
+      padding:12px 20px;
+      border-radius:50px;
+      font-weight:700;
+      text-decoration:none;
+      box-shadow: var(--card-shadow);
+      border:0;
+      cursor:pointer;
+    }
+    .btn-primary{
+      background:var(--accent);
+      color:var(--brown-900);
+    }
+    .btn-outline{
+      background:transparent;
+      color:#fff;
+      border:2px solid rgba(255,255,255,0.28);
+    }
+
+    /* Why choose - three cards */
+    .why{
+      padding:56px 0;
+      background:linear-gradient(180deg,#fff,#faf8f7);
+      text-align:center;
+    }
+    .why h2{
+      font-size:30px;
+      margin:0 0 6px;
+    }
+    .why p.lead-muted{
+      margin:10px auto 30px;
+      max-width:68ch;
+      color:#777;
+    }
+    .feature-cards{
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:22px;
+      margin-top:28px;
+    }
+    .card{
+      background: white;
+      border-radius:16px;
+      padding:26px;
+      box-shadow: var(--card-shadow);
+      text-align:center;
+      min-height:160px;
+    }
+    .card .icon{
+      width:62px;
+      height:62px;
+      border-radius:50%;
+      background:var(--accent);
+      color:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin:0 auto 14px;
+      font-weight:800;
+      font-size:20px;
+    }
+    .card h4{margin:6px 0 8px; font-size:16px}
+    .card p{font-size:14px; color:#6f6f6f; margin:0}
+
+    /* Featured specialties (dark brown band) */
+    .special{
+      background:var(--brown-700);
+      color:white;
+      padding:46px 0;
+    }
+    .special .content{
+      display:grid;
+      grid-template-columns:1fr 360px;
+      gap:26px;
+      align-items:center;
+    }
+    .special h3{font-size:26px; margin:0 0 6px}
+    .special p.lead-muted{color:rgba(255,255,255,0.86); margin:0 0 18px}
+    .special ul{padding-left:18px; margin:0 0 14px; color:rgba(255,255,255,0.95)}
+    .special .menu-btn{
+      margin-top:14px;
+      display:inline-block;
+    }
+    .special-card{
+      background:linear-gradient(180deg,#3f2a22,#5c3f34);
+      border-radius:18px;
+      padding:10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+    }
+    .special-card img{
+      width:100%;
+      border-radius:12px;
+      display:block;
+      max-width:320px;
+      object-fit:cover;
+    }
+
+    /* Visit us row */
+    .visit{
+      padding:56px 0;
+      text-align:center;
+    }
+    .visit h2{font-size:26px;margin:0 0 8px}
+    .visit p.lead-muted{max-width:68ch;margin:6px auto 22px;color:#777}
+    .visit-cards{
+      display:flex;
+      gap:28px;
+      justify-content:center;
+      margin-top:18px;
+      flex-wrap:wrap;
+    }
+    .info{
+      width:210px;
+      text-align:center;
+    }
+    .info .circle{
+      width:92px;height:92px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;margin:0 auto 12px;
+      background:var(--accent);
+      color:var(--brown-900);
+      font-weight:700;
+      font-size:28px;
+      box-shadow: var(--card-shadow);
+    }
+    .info p{margin:6px 0;color:#555;font-size:14px}
+
+    /* Footer */
+    footer{
+      background:var(--brown-900);
+      color:#f6efe7;
+      padding:34px 0 50px;
+      margin-top:28px;
+    }
+    .footer-grid{
+      display:flex;
+      gap:24px;
+      justify-content:space-between;
+      align-items:flex-start;
+      flex-wrap:wrap;
+    }
+    .footer-brand{max-width:420px}
+    .social{
+      margin-top:16px;
+      display:flex;
+      gap:12px;
+    }
+    .social a{
+      width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+      background:rgba(255,255,255,0.08);color:#fff;text-decoration:none;
+    }
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .hero-grid, .special .content{grid-template-columns:1fr}
+      .hero h1{font-size:40px}
+      .hero .script{font-size:44px}
+      .feature-cards{grid-template-columns:1fr}
+      .visit-cards{flex-direction:column;align-items:center}
+    }
+    @media (max-width:520px){
+      .nav{padding:12px 0}
+      .hero{min-height:56vh}
+      .hero h1{font-size:32px}
+      .hero p.lead{font-size:15px}
+      .brand .logo{font-size:22px}
+      .container{width:94%}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav" role="banner">
+      <div class="brand" aria-label="Cafe Castle">
+        <div class="logo">Cafe Castle</div>
+        <div style="font-size:13px;color:var(--brown-500);font-weight:600">Artisan Coffee</div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home" aria-label="Cafe hero">>
+    
+    <div class="container">
+      <div class="hero-grid">
+        
+        <div>
+            
+          <div class="eyebrow">Welcome to</div>
+          <h1>
+            Welcome to <span class="script">Cafe Castle</span>
+          </h1>
+
+          <p class="lead">Step into our warm, rustic haven where every cup is crafted with love and every moment feels like home. Experience the magic of artisan coffee in our cozy castle.</p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#menu">View Our Menu</a>
+            <a class="btn btn-outline" href="#about">Our Story</a>
+          </div>
+        </div>
+
+        <!-- right column could contain a small feature card or promo -->
+        <aside aria-hidden="true">
+          <div style="background:rgba(255,255,255,0.06); padding:18px; border-radius:12px;">
+            <div style="font-weight:700; font-size:18px; margin-bottom:6px;">Daily Special</div>
+            <div style="color:rgba(255,255,255,0.9); font-size:14px;">Castle Blend Espresso — rich, chocolatey, caramel notes</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE -->
+  <section class="why" id="about">
+    <div class="container">
+      <h2>Why Choose Cafe Castle?</h2>
+      <p class="lead-muted">We're not just a coffee shop — we're your neighborhood sanctuary where quality meets comfort.</p>
+
+      <div class="feature-cards" role="list">
+        <div class="card" role="listitem">
+          <div class="icon">☕</div>
+          <h4>Premium Coffee</h4>
+          <p>Hand-selected beans from the world's finest coffee regions, expertly roasted and brewed to perfection every single time.</p>
+        </div>
+
+        <div class="card" role="listitem">
+          <div class="icon">🏠</div>
+          <h4>Cozy Atmosphere</h4>
+          <p>Warm lighting, comfortable seating, and rustic charm create the perfect environment for relaxation and connection.</p>
+        </div>
+
+        <div class="card" role="listitem">
+          <div class="icon">🧁</div>
+          <h4>Fresh Pastries</h4>
+          <p>Freshly baked daily using traditional recipes and the finest ingredients for an authentic taste experience.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED SPECIALTIES -->
+  <section class="special" id="menu">
+    <div class="container">
+      <div class="content">
+        <div style="padding-right:6px;">
+          <h3>Featured Specialties</h3>
+          <p class="lead-muted">Discover our signature creations that have made Cafe Castle a beloved destination for coffee lovers and food enthusiasts alike.</p>
+
+          <ul>
+            <li><strong>Castle Blend Espresso</strong> — Our signature espresso blend with notes of chocolate and caramel</li>
+            <li><strong>Royal Croissant</strong> — Buttery, flaky pastries baked fresh every morning</li>
+            <li><strong>Castle Latte Art</strong> — Beautifully crafted latte art that's almost too pretty to drink</li>
+          </ul>
+
+          <a class="btn btn-primary menu-btn" href="#menu">View Our Menu</a>
+        </div>
+
+        <div>
+          <div class="special-card" aria-hidden="true">
+            <!-- image: use hero as example or supply another image -->
+            <img src="asset/img/COFFEE.jpg" alt="Cup of latte with latte art" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT US -->
+  <section class="visit" id="visit">
+    <div class="container">
+      <h2>Visit Us Today</h2>
+      <p class="lead-muted">Come experience the warmth and flavor that makes Cafe Castle special. We're open daily and ready to serve you the perfect cup.</p>
+
+      <div class="visit-cards" role="list">
+        <div class="info" role="listitem">
+          <div class="circle">⏰</div>
+          <strong>Open Daily</strong>
+          <p>Mon-Fri: 6:30 AM - 8:00 PM<br>Sat-Sun: 7:00 AM - 9:00 PM</p>
+        </div>
+
+        <div class="info" role="listitem">
+          <div class="circle">📍</div>
+          <strong>Location</strong>
+          <p>123 Castle Street<br>Downtown District</p>
+        </div>
+
+        <div class="info" role="listitem">
+          <div class="circle">📞</div>
+          <strong>Call Us</strong>
+          <p>(555) 123-4567<br>info@cafecastle.com</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" aria-label="Footer contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="font-family:'Cookie',cursive;font-size:28px">Cafe Castle</div>
+          <p style="color:rgba(255,255,255,0.9); margin-top:8px;">Experience the warmth of our cozy castle cafe, where every cup tells a story and every bite feels like home.</p>
+          <div class="social" aria-hidden="true">
+            <a href="#" title="facebook">f</a>
+            <a href="#" title="instagram">ig</a>
+            <a href="#" title="twitter">t</a>
+          </div>
+        </div>
+
+        <div style="min-width:180px;">
+          <h4 style="margin:0 0 10px 0">Quick links</h4>
+          <ul style="list-style:none;padding:0;margin:0;color:rgba(255,255,255,0.9)">
+            <li><a style="color:inherit;text-decoration:none" href="#home">Home</a></li>
+            <li><a style="color:inherit;text-decoration:none" href="#about">About</a></li>
+            <li><a style="color:inherit;text-decoration:none" href="#menu">Menu</a></li>
+            <li><a style="color:inherit;text-decoration:none" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div style="min-width:220px;">
+          <h4 style="margin:0 0 10px 0">Contact info</h4>
+          <p style="margin:0;color:rgba(255,255,255,0.9)">123 Castle Street Downtown District<br>info@cafecastle.com<br>(555) 123-4567</p>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:28px; color:rgba(255,255,255,0.65)">Copyright ©2025</div>
+    </div>
+  </footer>
+
+</body>
+</html>
